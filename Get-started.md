@@ -62,23 +62,39 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
         `],`
 
     `"GZIP" => false,`
+
     `'USE_DATABASE' => true,`
+
     `// change default project-level namepsaces`
+
     `'NAMESPACE' =>`
+
         `[`
+
             `'CONTROLLER' => 'controller\\',`
+
             `'MODEL' => 'model\\',`
+
         `],`
+
     `'VIEW' =>`
+
         `[`
+
             `'ROOT' => 'src/view',`
+
             `'HOOKS' =>`
+
                 `[`
+
                     `'FOOTER' => 'tags/footer.php'`
+
                 `]`
 
         `],`
+
     `"DATABASE" =>`
+
     `[`
         `"ID"      => "default",`
         `"DRIVER"  => "mysql",`
@@ -89,54 +105,82 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
         `"NAME"    => "phackp",`
         `"OPTIONS" => [],`
     `]`
+
 `];`
 ### Make routes file
 **Example routes.php**
 
 `<?php`
+
 `return [`
+
     `'ROUTES' => [`
+
         `'GET' => [`
+
             `[`
+
                 `'url' => '/',`
                 `'method' => 'index',`
                 `'class' => \controller\App::class,`
                 `'alias' => 'home'`
+
             `], `
             `[`
                 `'url' => '/page/{id}',`
                 `'method' => 'page',`
                 `'class' => \controller\App::class,`
                 `'alias' => 'page'`
+
             `], `
+
         `],`
+
         `'POST' => [`
+
         `],`
+
         `'PUT' => [`
+
         `],`
         `'PATCH' => [`
+
         `],`
+
         `'DELETE' => [`
+
         `],`
+
         `'HEAD' => [`
+
         `],`
+
         `'OPTIONS' => [`
+
         `],`
+
         `'ERROR' => [`
+
             `404 =>`
+
                 `[`
                     `'url' => '404',`
                     `'method' => 'todoNotFound',`
                     `'class' => Todo::class`
                 `],`
+
             `500 =>`
+
                 `[`
                     `'url' => 'error',`
                     `'method' => 'toDoOnException',`
                     `'class' => Todo::class`
                 `],`
+
         `]`
+
     `]`
+
 `];`
 
 # Let's code!
@@ -153,8 +197,17 @@ if you're using apache http write a .htaccess file on the root with:
 Create a index.php file on the root.
 
 `<?php`
+
 `$loader = require __DIR__ . '/vendor/autoload.php';`
-`$App = yuxblank\phackp\core\Application::getInstance();` // get the Application container
-`$App->bootstrap(__DIR__, '/path of config folder');` // set the root dir (path of config must be relative after __DIR__
-`$App->registerService(\yuxblank\phackp\services\ErrorHandlerProvider::class);` // register pHackp error handler if you want
+
+`$App = yuxblank\phackp\core\Application::getInstance();`
+
+ // get the Application container
+
+`$App->bootstrap(__DIR__, '/path of config folder');`
+ // set the root dir (path of config must be relative after __DIR__
+
+`$App->registerService(\yuxblank\phackp\services\ErrorHandlerProvider::class);` 
+// register pHackp error handler if you want
+
 `$App->run(); `// fun starts! 
