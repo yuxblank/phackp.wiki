@@ -68,7 +68,7 @@ return [
 ### Make routes file
 **Example routes.php**
 
-<?php
+`<?php
 return [
     'ROUTES' => [
         'GET' => [
@@ -115,7 +115,7 @@ return [
                 ],
         ]
     ]
-];
+];`
 
 # Let's code!
 if you're using apache http write a .htaccess file on the root with:
@@ -126,9 +126,9 @@ if you're using apache http write a .htaccess file on the root with:
 
 Create a index.php file on the root.
 
-<?php
+`<?php
 $loader = require __DIR__ . '/vendor/autoload.php';
 $App = yuxblank\phackp\core\Application::getInstance(); // get the Application container
 $App->bootstrap(__DIR__, '/path of config folder'); // set the root dir (path of config must be relative after __DIR__
 $App->registerService(\yuxblank\phackp\services\ErrorHandlerProvider::class); // register pHackp error handler if you want
-$App->run(); // fun starts!
+$App->run(); // fun starts! `
