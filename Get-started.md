@@ -211,3 +211,6 @@ Create a index.php file on the root.
 // register pHackp error handler if you want
 
 `$App->run(); `// fun starts! 
+
+That's all.
+Just run the server on the specified url (watch APP_URL) on the root and you'll get on the "/" route. (Class + Method is the invoke)
