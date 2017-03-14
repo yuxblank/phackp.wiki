@@ -3,6 +3,7 @@
 `composer require yuxblank/phackp`
 
 or get phackp-bone (provides a basic project stub)
+
 `composer require yuxblank/phackp-bone`
 
 ## Create configuration folder
