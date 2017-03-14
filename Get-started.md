@@ -12,30 +12,55 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
 **Example config.php**
 
 `<?php`
+
 `return [`
+
     `"APP_NAME" => "phackp-bone",`
+
     `"APP_VERSION" => "0.1",`
+
     `"AUTHOR" =>`
+
         `[`
+
             `"NAME" => "Name",`
+
             `"EMAIL" => "email@devexample.com"`
+
         `],`
+
     `"APP_MODE" => "DEBUG",`
+
     `'APP_URL' => 'http://localhost:7000',`
+
     `'INJECT_QUERY_STRING' => true,`
+
     `'SESSION' =>`
+
         `[`
+
             `'LIFETIME' => 1024,`
+
             `'USE_COOKIES' => true,`
+
             `'NAME' => 'pHackp-session',`
+
             `'COOKIE' =>`
+
                 `[`
+
                     `'PATH' => '/',`
+
                     `'DOMAIN' => '',`
+
                     `'SECURE' => isset($_SERVER['HTTPS']),`
+
                     `'HTTP_ONLY' => false`
+
                 `]`
+
         `],`
+
     `"GZIP" => false,`
     `'USE_DATABASE' => true,`
     `// change default project-level namepsaces`
@@ -116,9 +141,13 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
 
 # Let's code!
 if you're using apache http write a .htaccess file on the root with:
+
 `Options -MultiViews
+
     RewriteEngine On
+
     RewriteCond %{REQUEST_FILENAME} !-f
+
     RewriteRule ^ index.php [QSA,L]`
 
 Create a index.php file on the root.
