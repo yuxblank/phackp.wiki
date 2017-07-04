@@ -14,49 +14,58 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
 `<?php`
 
 `return [`
+
 `app.globals => [`
+
     `"APP_NAME" => "phackp-bone",`
+
     `"APP_VERSION" => "0.1",`
+
     `"AUTHOR" =>`
+
         `[`
+
             `"NAME" => "Name",`
+
             `"EMAIL" => "email@devexample.com"`
+
         `],`
+
     `"APP_MODE" => "DEBUG",`
+
     `'APP_URL' => 'http://localhost:7000',`
- `  ],`
-    `'INJECT_QUERY_STRING' => true,`
-    `'SESSION' =>`
+
+   ` ],`
+
+    `'app.session' =>`
         `[`
+
             `'LIFETIME' => 1024,`
+
             `'USE_COOKIES' => true,`
+
             `'NAME' => 'pHackp-session',`
+
             `'COOKIE' =>`
+
                 `[`
                     `'PATH' => '/',`
                     `'DOMAIN' => '',`
                     `'SECURE' => isset($_SERVER['HTTPS']),`
                     `'HTTP_ONLY' => false`
                 `]`
+
         `],`
+
+  `"app.http" => [`
 
     `"GZIP" => false,`
 
-    `'USE_DATABASE' => true,`
+    `'INJECT_QUERY_STRING' => true,`
 
-    `// change default project-level namepsaces`
+`    ],`
 
-    `'NAMESPACE' =>`
-
-        `[`
-
-            `'CONTROLLER' => 'controller\\',`
-
-            `'MODEL' => 'model\\',`
-
-        `],`
-
-    `'VIEW' =>`
+    `'app.view' =>`
 
         `[`
 
@@ -72,17 +81,26 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
 
         `],`
 
-    `"DATABASE" =>`
+    `"app.database" =>`
 
     `[`
+
         `"ID"      => "default",`
+
         `"DRIVER"  => "mysql",`
+
         `"HOST"    => "localhost",`
+
         `"PORT"    => "",`
+
         `"USER"    => "root",`
+
         `"PSW"     => "",`
+
         `"NAME"    => "phackp",`
+
         `"OPTIONS" => [],`
+
     `]`
 
 `];`
@@ -93,7 +111,7 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
 
 `return [`
 
-    `'ROUTES' => [`
+    `'routes' => [`
 
         `'GET' => [`
 
