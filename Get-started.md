@@ -14,51 +14,30 @@ All the .php files here will be parsed on bootstrap. Each file must return an as
 `<?php`
 
 `return [`
-
+`app.globals => [`
     `"APP_NAME" => "phackp-bone",`
-
     `"APP_VERSION" => "0.1",`
-
     `"AUTHOR" =>`
-
         `[`
-
             `"NAME" => "Name",`
-
             `"EMAIL" => "email@devexample.com"`
-
         `],`
-
     `"APP_MODE" => "DEBUG",`
-
     `'APP_URL' => 'http://localhost:7000',`
-
+ `  ],`
     `'INJECT_QUERY_STRING' => true,`
-
     `'SESSION' =>`
-
         `[`
-
             `'LIFETIME' => 1024,`
-
             `'USE_COOKIES' => true,`
-
             `'NAME' => 'pHackp-session',`
-
             `'COOKIE' =>`
-
                 `[`
-
                     `'PATH' => '/',`
-
                     `'DOMAIN' => '',`
-
                     `'SECURE' => isset($_SERVER['HTTPS']),`
-
                     `'HTTP_ONLY' => false`
-
                 `]`
-
         `],`
 
     `"GZIP" => false,`
