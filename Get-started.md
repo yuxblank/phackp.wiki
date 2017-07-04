@@ -205,8 +205,8 @@ For example:
   "minimum-stability": "dev",
   "authors": [
     {
-      "name": "Yuri Blanc",
-      "email": "yuxblank@gmail.com"
+      "name": "Jhon Doe",
+      "email": "example@dev.com"
     }
   ],
   "require": {
