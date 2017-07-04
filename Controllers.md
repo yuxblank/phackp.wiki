@@ -66,3 +66,28 @@ The signature of the called method is free, you can inject the current ServerReq
 ```  
 The action method can be both void or returning a ServerResponseInterface instance. If return a ServerResponse,
 pHackp will then manage the emission of the response.
+
+The serverRequest it's actually injected from the HttpKernel of the framework so all values of the current request are already set.
+pHackp middlewares have already parsed the request body if any at that stage.
+
+Also Router parameter (defined in route's url placeholders as {name}) are available as queryParameters.
+
+For example:
+``` json
+ [
+                'url' => 'blog/title/{id}',
+                'method' => 'showPost',
+                'class' => \controller\App::class,
+                'alias' => 'blogpost'
+            ],
+```
+
+The {id} wildcard is parsed as a queryParam, so:
+
+``` php
+    public function showPost(ServerRequestInterface $serverRequest)
+    {
+       $id = $serverRequest->getQueryParams()['id'];
+    } 
+```  
+Will be the {id} part of the URI.
