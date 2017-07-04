@@ -1,11 +1,13 @@
 # Let's go!
 ## with composer
-composer require yuxblank/phackp
+```bash
+ composer require yuxblank/phackp 
+```
 
 or get phackp-bone (provides a basic project stub)
-
+```bash
 composer require yuxblank/phackp-bone
-
+```
 
 # Application setup
 if you're using apache http write a .htaccess file on the root with:
