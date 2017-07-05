@@ -223,6 +223,9 @@ For example:
 ```
 
 ####That's all.
+
+Create the first controller (https://github.com/yuxblank/phackp/wiki/Tutorial---Controllers)
+
 Run the server and go to the url (http://localhost:9000 for instance)*. 
 
 ``` \controller\App::class->index() ``` will be serverd.
