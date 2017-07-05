@@ -1,6 +1,6 @@
-#Creating a Model
+# Creating a Model
 
- ####disclaimer
+ #### disclaimer
  `This section refers to HackORM models and pHackp current database implementation. it's possible that HackORM will be changed with another well-established orm.`
 
 ### 1. Create class
@@ -75,7 +75,7 @@ class User extends Model
    We can inject the model where needed or create a new instance.
    
       
-   #####An example of controller action creating an entity:
+   ##### An example of controller action creating an entity:
     
    ``` php
        public function getUser(ServerRequestInterface $serverRequest)
@@ -100,7 +100,7 @@ class User extends Model
        } 
    ```  
    
-   #####An example of controller action reading an entity:
+   ##### An example of controller action reading an entity:
    
    ``` php
        // $user is injected into the method. It's an empty instance (if injected by container)
@@ -116,14 +116,14 @@ class User extends Model
        } 
    ```
      
-   #####Update of an existing entity:
+   ##### Update of an existing entity:
    ``` php
     $user->id = $id; // $id is the id of the updating entity.
     $user->name = "new name";
     $user->update();
    ```
    
-  #####Remove of an entity:
+  ##### Remove of an entity:
   ``` php
   // now we use the Factory Model::Make() instead of "new" keyword.
    User::make()
