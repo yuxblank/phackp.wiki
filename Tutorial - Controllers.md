@@ -1,4 +1,4 @@
-#Creating a controller 
+# Creating a controller 
 
 ### 1. Create class
   Controllers must be subclass \yuxblank\phackp\core\Controller::class or an implementation of
@@ -73,7 +73,7 @@ pHackp middlewares have already parsed the request body if any at that stage.
 Also Router parameter (defined in route's url placeholders as {name}) are available as queryParameters.
 
 For example:
-``` json
+``` php
  [
                 'url' => 'blog/title/{id}',
                 'method' => 'showPost',
