@@ -1,7 +1,16 @@
 # Creating a Model
 
  #### disclaimer
- `This section refers to HackORM models and pHackp current database implementation. it's possible that HackORM will be changed with another well-established orm.`
+ 
+ This section refers to HackORM models and pHackp current database implementation. it's possible that HackORM will be changed with another well-established orm.
+
+ ###### Naming conventions and database creation conventions
+ 1. Class name = lowercase table name
+ 2. Class property = column name
+ 3. id = the primary key of any table, must be auto-increment and primary. (Mandatory)
+ 4. 1-1/1-N relationship = referencing column and property must be *classname_id* 
+ 5. N-M relationship = table must be called as *class1_class2* with a primary autoincrement key id and both relationship keys respectively *classname_id*
+
 
 ### 1. Create class
   HackORM models must subclass \yuxblank\phackp\database\Model::class
@@ -129,12 +138,36 @@ class User extends Model
    User::make()
    ->findById($id) // $id is the id of the updating entity.
    ->delete();
-  ```
+  ``` 
+  ### 4) Object relationships
+   HackORM exposes useful methods to get related object instances.
+   A common way to define an entity relation is done by defining a method to retrieve relationships.
    
+   ##### has one
    
-    
+   Our User Entity has a relationship 1-1 to UserGroup entity.
+   So we create a method in the User class.
    
-   
+   ``` php
+         <?php
+         namespace model;
+         class UserGroup extends Model {
+           
+           public $id; // mandatory
+           public $name;
+           public $level;
+           
+           public function userGroup(){
+              return $this->hasOne(UserGroup::class);
+           }
+         }
+   ```
+   Model::class will handle the relationship for us, given the relationship class.
+   Simply calling :
+   ``` php 
+   $user->userGroup();
+   ``` 
+   Will return the instance of UserGroup::class referred by usergroup_id property of User::class.
    
    
    
