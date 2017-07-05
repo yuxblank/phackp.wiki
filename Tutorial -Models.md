@@ -80,10 +80,10 @@ class User extends Model
    ``` php
        public function getUser(ServerRequestInterface $serverRequest)
        {
-          if ($serverRequest->$serverRequest->getParsedBody()){
-             $name = filter_var($serverRequest->$serverRequest->getParsedBody()['form_name'], FILTER_SANITIZE_STRING);
-             $surname = filter_var($serverRequest->$serverRequest->getParsedBody()['form_surname'], FILTER_SANITIZE_STRING);
-             $usergroup = filter_var($serverRequest->$serverRequest->getParsedBody()['form_usergroup'], FILTER_SANITIZE_NUMBER_INT);
+          if ($serverRequest->getParsedBody()){
+             $name = filter_var($serverRequest->getParsedBody()['form_name'], FILTER_SANITIZE_STRING);
+             $surname = filter_var($serverRequest->getParsedBody()['form_surname'], FILTER_SANITIZE_STRING);
+             $usergroup = filter_var($serverRequest->getParsedBody()['form_usergroup'], FILTER_SANITIZE_NUMBER_INT);
              // replace $user with a new instance of $user or null if doesn't exist.
              $user = new User();
              $user->name = $name;
@@ -127,11 +127,12 @@ class User extends Model
   ``` php
   // now we use the Factory Model::Make() instead of "new" keyword.
    User::make()
-   ->findById($id)
+   ->findById($id) // $id is the id of the updating entity.
    ->delete();
   ```
-  
-
+   
+   
+    
    
    
    
