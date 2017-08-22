@@ -68,7 +68,6 @@ If you name the config folder differently, make sure to pass the folder name App
      ],
  
      "app.http" => [
-         'INJECT_QUERY_STRING' => true,
          "GZIP" => false,
      ],
  
@@ -163,12 +162,9 @@ return [
     "database" =>
     [
         "ID"      => "default",
-        "DRIVER"  => "mysql",
-        "HOST"    => "localhost",
-        "PORT"    => "",
+        "DSN"     => "mysql:host=localhost;dbname=testdb"
         "USER"    => "root",
         "PSW"     => "",
-        "NAME"    => "phackpbone",
         "OPTIONS" => [],
     ]
 ];
