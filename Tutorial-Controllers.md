@@ -146,3 +146,4 @@ They are called by the container, in this order:
 since ``` onAfter() ``` is called after the emitting responses (when the route method has a return of type ServerResponseInterface)
 is unlikely a place where you will modify headers, cookies or any other http related stuff. (Or you'll get the warning "Headers already sent...")
 But you might use them to process something **after** the response has been emitted. (ex. clear cache)
+The onBefore() method could be used as shortcircuit (e.g. Authorization fails) since when the method returns a ResponseInterface implementation no further calls will be made and the response will be emitted.
